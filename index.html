@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T6 - Salud Mental en TES</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#0f1117;color:#e8e8e8;line-height:1.6;}
+.hero{background:linear-gradient(135deg,#0a1a10 0%,#051510 100%);padding:2.5rem 2rem 1.5rem;text-align:center;border-bottom:1px solid #1a3a20;}
+.hero h1{font-size:2rem;font-weight:800;background:linear-gradient(90deg,#5eead4,#86efac,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.4rem;}
+.hero p{color:#94a3b8;font-size:.95rem;}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;padding:.8rem 1.5rem;background:#161b2e;border-bottom:1px solid #2a2f4a;position:sticky;top:0;z-index:100;}
+.nav a{font-size:.75rem;padding:.25rem .7rem;border-radius:999px;background:#1e2440;color:#94a3b8;text-decoration:none;border:1px solid #2a3050;transition:all .2s;}
+.nav a:hover{background:#2a3260;color:#e2e8f0;}
+.container{max-width:960px;margin:0 auto;padding:1.5rem 1.2rem;}
+.section{background:#161b2e;border:1px solid #2a3050;border-radius:16px;margin-bottom:1.5rem;overflow:hidden;}
+.sh{padding:.85rem 1.25rem;display:flex;align-items:center;gap:.65rem;border-bottom:1px solid #2a3050;}
+.sn{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex-shrink:0;}
+.st{font-size:1.05rem;font-weight:700;}
+.sb{padding:1.25rem 1.5rem;}
+.s-tl .sh{background:#051510;} .s-tl .sn{background:#0F6E56;color:#fff;} .s-tl .st{color:#5eead4;}
+.s-ve .sh{background:#0a1505;} .s-ve .sn{background:#3B6D11;color:#fff;} .s-ve .st{color:#86efac;}
+.s-am .sh{background:#160e04;} .s-am .sn{background:#854F0B;color:#fff;} .s-am .st{color:#fbbf24;}
+.s-az .sh{background:#0a1525;} .s-az .sn{background:#185FA5;color:#fff;} .s-az .st{color:#6fb3f7;}
+.s-ro .sh{background:#1a0505;} .s-ro .sn{background:#A32D2D;color:#fff;} .s-ro .st{color:#f87171;}
+.s-mo .sh{background:#120e20;} .s-mo .sn{background:#534AB7;color:#fff;} .s-mo .st{color:#c4b5fd;}
+.s-co .sh{background:#170805;} .s-co .sn{background:#993C1D;color:#fff;} .s-co .st{color:#fb923c;}
+.s-pk .sh{background:#1a0520;} .s-pk .sn{background:#7C3AED;color:#fff;} .s-pk .st{color:#e879f9;}
+.mnemo{background:#1e2440;border:2px solid #3a4080;border-radius:12px;padding:.9rem 1.1rem;margin:1rem 0;text-align:center;}
+.mnemo-l{font-size:.68rem;color:#64748b;text-transform:uppercase;letter-spacing:2px;margin-bottom:.4rem;}
+.mnemo-w{font-size:1.4rem;font-weight:900;letter-spacing:2px;color:#a78bfa;}
+.mnemo-e{font-size:.82rem;color:#94a3b8;margin-top:.35rem;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:.65rem;margin:.8rem 0;}
+.card{background:#1e2440;border:1px solid #2a3050;border-radius:10px;padding:.8rem .9rem;}
+.ct{font-weight:700;font-size:.86rem;margin-bottom:.25rem;}
+.cb{font-size:.8rem;color:#94a3b8;line-height:1.5;}
+.c-tl .ct{color:#5eead4;} .c-ve .ct{color:#86efac;} .c-am .ct{color:#fbbf24;}
+.c-az .ct{color:#6fb3f7;} .c-ro .ct{color:#f87171;} .c-mo .ct{color:#c4b5fd;}
+.c-co .ct{color:#fb923c;} .c-pk .ct{color:#e879f9;}
+.alert{border-radius:8px;padding:.7rem .9rem;margin:.65rem 0;font-size:.83rem;border-left:3px solid;}
+.ai{background:#0d1f3a;border-color:#185FA5;color:#93c5fd;}
+.aw{background:#1a0e04;border-color:#d97706;color:#fcd34d;}
+.ao{background:#0a1405;border-color:#3B6D11;color:#86efac;}
+.ar{background:#1a0505;border-color:#A32D2D;color:#fca5a5;}
+h3{color:#e2e8f0;font-size:.9rem;margin:1rem 0 .5rem;font-weight:700;}
+p{margin-bottom:.55rem;font-size:.88rem;color:#cbd5e1;}
+ul{padding-left:1.1rem;margin-bottom:.55rem;}
+li{font-size:.84rem;color:#94a3b8;margin-bottom:.22rem;}
+strong{color:#e2e8f0;font-weight:700;}
+em{color:#a78bfa;font-style:italic;}
+.tag{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.72rem;font-weight:600;margin:.12rem;}
+.t-ro{background:#7f1d1d;color:#fecaca;} .t-az{background:#1e3a8a;color:#bfdbfe;}
+.t-ve{background:#14532d;color:#bbf7d0;} .t-am{background:#78350f;color:#fde68a;}
+.t-mo{background:#4c1d95;color:#ddd6fe;} .t-tl{background:#064e3b;color:#99f6e4;}
+.t-pk{background:#701a75;color:#f5d0fe;} .t-co{background:#7c2d12;color:#fed7aa;}
+table{width:100%;border-collapse:collapse;font-size:.82rem;margin:.8rem 0;}
+th{background:#1e2440;color:#94a3b8;padding:.5rem .8rem;text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;}
+td{padding:.5rem .8rem;border-top:1px solid #2a3050;vertical-align:top;}
+tr:hover td{background:#1a1f35;}
+.badge{display:inline-block;padding:.12rem .45rem;border-radius:4px;font-size:.7rem;font-weight:700;background:#7c3aed;color:#ede9fe;margin-left:.3rem;}
+.burnout-fases{display:flex;gap:.5rem;margin:.8rem 0;flex-wrap:wrap;}
+.bf{flex:1;min-width:140px;padding:.7rem .9rem;border-radius:10px;border:1px solid #2a3050;background:#1e2440;}
+.bf-n{font-size:.7rem;color:#64748b;margin-bottom:.2rem;}
+.bf-t{font-weight:700;font-size:.88rem;margin-bottom:.2rem;}
+.bf-d{font-size:.78rem;color:#94a3b8;}
+.bf-1 .bf-t{color:#86efac;} .bf-2 .bf-t{color:#fbbf24;} .bf-3 .bf-t{color:#fb923c;} .bf-4 .bf-t{color:#f87171;}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>🧠 T6 · Salud Mental del TES</h1>
+  <p>Resumen nemotécnico completo · APSE06 · 41 páginas condensadas</p>
+</div>
+<nav class="nav">
+  <a href="#s1">Trastornos TES</a>
+  <a href="#s2">Burnout</a>
+  <a href="#s3">Factores de riesgo</a>
+  <a href="#s4">Manifestaciones</a>
+  <a href="#s5">Prevención</a>
+  <a href="#s6">Actuación compañero</a>
+  <a href="#s7">Debriefing/Defusing</a>
+</nav>
+<div class="container">
+
+<!-- S1 TRASTORNOS TES -->
+<div class="section s-tl" id="s1">
+  <div class="sh"><div class="sn">1</div><div class="st">Posibles Trastornos Psicológicos del TES</div></div>
+  <div class="sb">
+    <p>El estrés laboral al que está sujeto el TES puede generar trastornos psicológicos que afectan tanto al desarrollo profesional como a la vida cotidiana.</p>
+    <div class="mnemo">
+      <div class="mnemo-l">3 Trastornos principales del TES</div>
+      <div class="mnemo-w">TEPT · DV · BURN</div>
+      <div class="mnemo-e"><strong>T</strong>rastorno de <strong>E</strong>strés <strong>P</strong>os<strong>T</strong>raumático · <strong>D</strong>epresión <strong>V</strong>icaria · <strong>Burn</strong>-out (quemado)</div>
+    </div>
+    <div class="grid">
+      <div class="card c-tl"><div class="ct">TEPT</div><div class="cb">Estudiado en unidades anteriores (T2). Vivencia traumática → síntomas +4 semanas. El TES puede desarrollarlo al presenciar o participar en eventos traumáticos reiteradamente.</div></div>
+      <div class="card c-tl"><div class="ct">Depresión Vicaria</div><div class="cb">Depresión desarrollada por el contacto reiterado con el sufrimiento de las víctimas. El TES <em>absorbe</em> el dolor ajeno de forma crónica.</div></div>
+      <div class="card c-tl"><div class="ct">Síndrome de Burnout</div><div class="cb">La más importante y específica de esta unidad. Forma extrema de estrés laboral. Afecta especialmente a profesiones con trato directo con la población.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S2 BURNOUT -->
+<div class="section s-am" id="s2">
+  <div class="sh"><div class="sn">2</div><div class="st">Síndrome de Burnout (Quemado) <span class="badge">EXAMEN</span></div></div>
+  <div class="sb">
+    <p><strong>Definición:</strong> Forma extrema de estrés laboral en profesionales con trato directo con la población que requieren fuerte implicación emocional. Afecta a maestros, médicos, enfermeros, policías, bomberos, asistentes sociales y <strong>técnicos de emergencias sanitarias.</strong></p>
+    <p>Consiste en <strong>4 fases de desencanto</strong> en que el trabajador sufre una desadaptación continuada al medio laboral llegando al agotamiento físico, emocional y psíquico.</p>
+    <div class="burnout-fases">
+      <div class="bf bf-1"><div class="bf-n">Fase 1</div><div class="bf-t">Entusiasmo</div><div class="bf-d">El técnico llega con grandes expectativas. Focaliza su vida en el trabajo. No escatima esfuerzos.</div></div>
+      <div class="bf bf-2"><div class="bf-n">Fase 2</div><div class="bf-t">Estancamiento</div><div class="bf-d">Observa que sus esfuerzos no tienen el resultado esperado. Desencanto difícil de detectar por compañeros (proceso lento).</div></div>
+      <div class="bf bf-3"><div class="bf-n">Fase 3</div><div class="bf-t">Frustración</div><div class="bf-d">Prueba nuevos métodos con pacientes. Si tampoco funcionan, entra en la siguiente fase.</div></div>
+      <div class="bf bf-4"><div class="bf-n">Fase 4</div><div class="bf-t">Apatía</div><div class="bf-d">Hace lo mínimo. Se vuelve apático, agresivo, con humor negro. Si acepta ayuda, recuperación lenta y dificultosa.</div></div>
+    </div>
+    <div class="mnemo">
+      <div class="mnemo-l">Las 4 fases del Burnout</div>
+      <div class="mnemo-w">E · E · F · A</div>
+      <div class="mnemo-e"><strong>E</strong>ntusiasmo → <strong>E</strong>stancamiento → <strong>F</strong>rustración → <strong>A</strong>patía</div>
+    </div>
+    <div class="alert aw"><strong>Trampa:</strong> En el Burnout, el técnico <em>no abandona su puesto de trabajo</em> (en la apatía), pero se limita a hacer lo mínimo. Su humor cambia drásticamente.</div>
+  </div>
+</div>
+
+<!-- S3 FACTORES RIESGO -->
+<div class="section s-ro" id="s3">
+  <div class="sh"><div class="sn">3</div><div class="st">Factores de Riesgo de Afectación Psicológica</div></div>
+  <div class="sb">
+    <div class="mnemo">
+      <div class="mnemo-l">3 tipos de factores de riesgo</div>
+      <div class="mnemo-w">PERSONAL · INTERPERSONAL · EMERGENCIA</div>
+      <div class="mnemo-e">Personales (quién eres) · Interpersonales (con quién interactúas) · Propios de la emergencia (la situación en sí)</div>
+    </div>
+    <div class="grid">
+      <div class="card c-ro"><div class="ct">Factores Personales</div><div class="cb">· Personalidad (cómo interpretas las situaciones).<br>· Estados previos de estrés (acumulación).<br>· La edad (jóvenes más vulnerables, mecanismos de defensa menos desarrollados).<br>· Si la emergencia te afecta directamente (conocido entre las víctimas).</div></div>
+      <div class="card c-ro"><div class="ct">Factores Interpersonales</div><div class="cb">· Seres queridos (separación al desplazarte a emergencia lejana).<br>· Personas con las que interactúas (curiosos, grupos armados en conflictos bélicos).<br>· Compañeros (la cohesión del grupo es fundamental).</div></div>
+      <div class="card c-ro"><div class="ct">Factores de la Emergencia</div><div class="cb">· Duración del desastre (más larga = más estrés).<br>· Emergencias nocturnas (más víctimas, respuesta más lenta).<br>· Situaciones de amenaza física (guerra).<br>· Desastres invisibles (nuclear, gas) generan más estrés que naturales.<br>· Estímulos traumáticos (muchos cadáveres, mutilados, conocidos).</div></div>
+    </div>
+    <div class="alert aw"><strong>Trampa:</strong> ¿Quién puede generar estrés? → <strong>TODOS</strong> los que interactúan contigo, incluso indirectamente. Los soldados en un conflicto bélico también generan estrés aunque no los veas (sabes que están ahí).</div>
+  </div>
+</div>
+
+<!-- S4 MANIFESTACIONES -->
+<div class="section s-mo" id="s4">
+  <div class="sh"><div class="sn">4</div><div class="st">Manifestaciones de Afectación Psicológica del TES</div></div>
+  <div class="sb">
+    <p>Se clasifican en 4 tipos. Algunas requieren <strong>acción correctiva inmediata</strong> (retirar al técnico del servicio), otras no.</p>
+    <div class="mnemo">
+      <div class="mnemo-l">4 tipos de manifestaciones</div>
+      <div class="mnemo-w">F · C · E · CO</div>
+      <div class="mnemo-e"><strong>F</strong>ísicas · <strong>C</strong>ognitivas · <strong>E</strong>mocionales · <strong>Co</strong>nductuales</div>
+    </div>
+    <table>
+      <tr><th>Tipo</th><th>Requieren acción INMEDIATA</th><th>No requieren acción inmediata</th></tr>
+      <tr><td><strong style="color:#f87171">Físicas</strong></td><td>Dolor de pecho con dificultad respiratoria · Presión arterial alta · Arritmia cardíaca · Vértigos · Vómitos excesivos</td><td>Náuseas · Malestar estomacal · Sudoración intensa · Diarrea · Boca seca · Alteraciones del sueño</td></tr>
+      <tr><td><strong style="color:#c4b5fd">Cognitivas</strong></td><td>Dificultad para reconocer a personas cercanas · Desorientación tiempo/lugar · Confusión mental generalizada · Estado de hiperalerta · Dificultad/imposibilidad para tomar decisiones</td><td>Turbación · Concentración deficiente · Abstracción de la realidad</td></tr>
+      <tr><td><strong style="color:#86efac">Emocionales</strong></td><td>Reacciones fóbicas o de pánico · Emociones impropias · Pérdida del control emocional</td><td>Tristeza, pena · Añoranza</td></tr>
+      <tr><td><strong style="color:#6fb3f7">Conductuales</strong></td><td>Hiperactividad · Actos antisociales/enfados explosivos · Posible uso de violencia · Labilidad emocional</td><td>Cambio en la forma habitual de actuar · Alejamiento · Deficiente comunicación · Variación del apetito · ↑ consumo tabaco/alcohol · Excesivo silencio</td></tr>
+    </table>
+    <div class="alert ar"><strong>Regla clave:</strong> Si se observa CUALQUIER manifestación que requiere acción inmediata → <strong>dar el relevo al técnico y evacuar a un centro asistencial.</strong> Un técnico en ese estado puede ser perjudicial tanto para él como para el paciente.</div>
+    <div class="alert aw"><strong>Trampa de examen:</strong> Manifestaciones leves (no inmediatas) → repliegue a zona de descanso + apoyo psicológico + programa de actividades preventivas.</div>
+  </div>
+</div>
+
+<!-- S5 PREVENCIÓN -->
+<div class="section s-ve" id="s5">
+  <div class="sh"><div class="sn">5</div><div class="st">Cuidados Preventivos — Actividades Antiestrés</div></div>
+  <div class="sb">
+    <div class="grid">
+      <div class="card c-ve"><div class="ct">Actividad física</div><div class="cb">Reduce el estrés. Recomendable practicarla regularmente. También durante la emergencia si hay pausas.</div></div>
+      <div class="card c-ve"><div class="ct">Alimentación</div><div class="cb">Cafeína >250 mg/día = nociva (↑ presión, nerviosismo). Durante estrés agudo: ↑ vitaminas B y C · ↑ líquidos con electrolitos · Dieta rica en calorías pero de fácil digestión.</div></div>
+      <div class="card c-ve"><div class="ct">Apoyo familiar</div><div class="cb"><strong>Recomendable incluir a los familiares</strong> en actividades antiestrés. La comprensión familiar es fundamental. Mantener contacto con familia aunque estés lejos.</div></div>
+      <div class="card c-ve"><div class="ct">Diario personal</div><div class="cb">Escribir sobre las actuaciones vividas ayuda a procesar. Expresa sentimientos y da sentido a la labor.</div></div>
+      <div class="card c-ve"><div class="ct">Evitar alcohol</div><div class="cb">Aunque su efecto inicial es estimulante, el efecto final es depresor. Puede provocar recuerdo masivo de aspectos negativos.</div></div>
+      <div class="card c-ve"><div class="ct">Técnicas de relajación</div><div class="cb">Respiración abdominal. No recomendadas cuando tienes que continuar prestando servicio inmediatamente después.</div></div>
+    </div>
+    <div class="alert aw"><strong>Trampa:</strong> ¿Es recomendable incluir a los familiares en actividades antiestrés? → <strong>SÍ, siempre.</strong> Ayuda a la comprensión por parte de los familiares del estado de estrés del técnico.</div>
+    <div class="alert ai"><strong>Trampa 2:</strong> ¿Es recomendable mantener contacto con la familia durante actuaciones alejadas del domicilio? → <strong>SÍ.</strong> El contacto ayuda a la estabilidad psicológica.</div>
+  </div>
+</div>
+
+<!-- S6 ACTUACIÓN COMPAÑERO -->
+<div class="section s-az" id="s6">
+  <div class="sh"><div class="sn">6</div><div class="st">Actuación ante un Compañero Afectado</div></div>
+  <div class="sb">
+    <p>Si observas manifestaciones de afectación psicológica en un compañero, sigue esta secuencia:</p>
+    <ol style="padding-left:1.1rem;margin:.8rem 0;">
+      <li style="font-size:.85rem;color:#94a3b8;margin-bottom:.3rem;"><strong style="color:#e2e8f0">Apartar</strong> al técnico afectado del lugar de trabajo a un lugar sin estímulos agresivos.</li>
+      <li style="font-size:.85rem;color:#94a3b8;margin-bottom:.3rem;"><strong style="color:#e2e8f0">Preguntar</strong> por su estado.</li>
+      <li style="font-size:.85rem;color:#94a3b8;margin-bottom:.3rem;"><strong style="color:#e2e8f0">Escucha activa</strong> siempre.</li>
+      <li style="font-size:.85rem;color:#94a3b8;margin-bottom:.3rem;"><strong style="color:#e2e8f0">Hacer ver</strong> que lo que está pasando es totalmente normal.</li>
+      <li style="font-size:.85rem;color:#94a3b8;margin-bottom:.3rem;"><strong style="color:#e2e8f0">Proporcionar apoyo</strong> y elogiar su esfuerzo.</li>
+      <li style="font-size:.85rem;color:#94a3b8;margin-bottom:.3rem;"><strong style="color:#e2e8f0">Descanso mínimo de media hora</strong> y si se estima oportuno, cambiar la tarea asignada.</li>
+    </ol>
+    <div class="alert ai">Debes estar siempre pendiente de si tus compañeros presentan alguna manifestación de estrés para poder prestarles rápidamente tu apoyo.</div>
+  </div>
+</div>
+
+<!-- S7 DEBRIEFING -->
+<div class="section s-co" id="s7">
+  <div class="sh"><div class="sn">7</div><div class="st">Debriefing y Defusing — Cuidado Post-Intervención <span class="badge">examen</span></div></div>
+  <div class="sb">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:.8rem 0;">
+      <div class="card c-co"><div class="ct">DEBRIEFING</div><div class="cb">Método grupal (Jeff Mitchell, 1986). <strong>Grupos de 6-15 personas.</strong> Sesiones de 1-4 horas. Conducido por <strong>2 o más psicólogos.</strong><br><br><strong>Cuándo:</strong> posponer entre <strong>24 y 48h</strong> tras la intervención (en las primeras 24h puede haber activación emocional desmesurada).<br><br><strong>Objetivo:</strong> que los participantes exterioricen sus emociones.</div></div>
+      <div class="card c-co"><div class="ct">DEFUSING</div><div class="cb">Versión abreviada del debriefing. Más breve e informal. Aplicable más rápidamente.<br><br>También ha de ser guiado por profesionales (psicólogos).</div></div>
+    </div>
+    <h3>Los 7 Objetivos del Debriefing</h3>
+    <ul>
+      <li>Normalizar las reacciones emocionales del técnico.</li>
+      <li>Reducir el impacto de la actuación sobre el técnico.</li>
+      <li>Enseñar las diferentes reacciones "normales" y "anormales".</li>
+      <li>Reducir la ansiedad. Educar sobre técnicas de afrontamiento.</li>
+      <li>Acelerar la vuelta al normal funcionamiento del técnico.</li>
+      <li>Dinamizar el apoyo grupal.</li>
+      <li>Ofrecer ayuda profesional cuando el psicólogo lo crea oportuno.</li>
+    </ul>
+    <div class="alert ar"><strong>TRAMPA:</strong> "El debriefing se puede aplicar justo después de la emergencia" → <strong>FALSO.</strong> Se recomienda posponer entre 24-48h.<br>
+    "Puedes aplicarlo en casa con un compañero" → <strong>FALSO.</strong> Debe ser guiado por psicólogos.<br>
+    "La educación no es objetivo del debriefing" → <strong>FALSO.</strong> Sí lo es (enseñar reacciones normales vs anormales).</div>
+    <div class="alert ao"><strong>CLAVE de actividades antiestrés:</strong><br>
+    ✅ ANTES de la emergencia: actividad física, alimentación correcta, apoyo familiar.<br>
+    ✅ DURANTE: descansos, contacto familia, no alcohol.<br>
+    ✅ DESPUÉS: respiración abdominal (no si vas a continuar), diario, alcohol NO, familia SÍ, debriefing/defusing con psicólogos.</div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:1.5rem 0 .5rem;color:#4a5568;font-size:.75rem;">
+  Resumen basado íntegramente en APSE06 · APOYO PSICOLÓGICO EN SITUACIONES DE EMERGENCIA
+</div>
+</div>
+</body>
+</html>
